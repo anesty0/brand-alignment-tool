@@ -16,9 +16,7 @@ import hotel09 from "@/assets/zell/hotel-09.webp";
 import hotel10 from "@/assets/zell/hotel-10.webp";
 import { useI18n } from "@/lib/i18n";
 import { useContacts } from "@/lib/contacts";
-
-/** Lowest per-person price across the Grand Hotel room options. */
-const PRICE_FROM = "1900 €";
+import { formatPrice, usePrices } from "@/lib/pricing";
 
 /** Carousel order as supplied by the client. */
 const gallery = [
@@ -79,11 +77,14 @@ export function Hotels() {
 }
 
 function PriceAndActions({ whatsappUrl, t }: { whatsappUrl: string; t: (k: string) => string }) {
+  // Lowest per-person price across the Grand Hotel room options, from the shared price list.
+  const { fromPrice } = usePrices();
+  const { lang } = useI18n();
   return (
     <div className="lg:mt-6">
       <div className="flex items-baseline gap-2">
         <span className="text-orange font-extrabold text-3xl md:text-4xl tracking-tight">
-          {PRICE_FROM}
+          {formatPrice(fromPrice, lang)}
         </span>
         <span className="text-sm text-muted-foreground">{t("hotels.perPerson")}</span>
       </div>
@@ -107,7 +108,17 @@ function PriceAndActions({ whatsappUrl, t }: { whatsappUrl: string; t: (k: strin
   );
 }
 
-function HotelCarousel({ images, t }: { images: string[]; t: (k: string) => string }) {
+/** Photo carousel with a zoomable viewer. `alts` (optional) describes each photo. */
+export function HotelCarousel({
+  images,
+  t,
+  alts,
+}: {
+  images: string[];
+  t: (k: string) => string;
+  alts?: string[];
+}) {
+  const altFor = (i: number) => alts?.[i] ?? `Grand Hotel Zell am See - ${t("hotels.photo")} ${i + 1}`;
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const [selected, setSelected] = useState(0);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -151,7 +162,7 @@ function HotelCarousel({ images, t }: { images: string[]; t: (k: string) => stri
                 >
                   <img
                     src={src}
-                    alt={`Grand Hotel Zell am See - ${t("hotels.photo")} ${i + 1}`}
+                    alt={altFor(i)}
                     loading={i === 0 ? "eager" : "lazy"}
                     draggable={false}
                     className="w-full aspect-[16/10] object-cover select-none"
@@ -197,7 +208,7 @@ function HotelCarousel({ images, t }: { images: string[]; t: (k: string) => stri
       <Lightbox
         images={images.map((src, i) => ({
           src,
-          alt: `Grand Hotel Zell am See - ${t("hotels.photo")} ${i + 1}`,
+          alt: altFor(i),
           caption: "Grand Hotel Zell am See",
         }))}
         index={openIndex}

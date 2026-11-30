@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { useI18n } from "@/lib/i18n";
+import { founders } from "@/content/founders";
+import { FounderCard } from "@/components/site/FounderCard";
 import alps from "@/assets/about-hero-mountains.webp";
 import sail from "@/assets/alps-2.webp";
 import lounge from "@/assets/alps-3.webp";
@@ -22,15 +24,15 @@ const partners = [
   },
   {
     name: "Axiom Management Solutions GmbH",
-    descriptionRu: "Австрийская компания, сопровождающая предпринимателей в бизнес-иммиграции, корпоративных структурах, налоговой и юридической интеграции бизнеса в Европе.",
-    descriptionEn: "An Austrian company supporting entrepreneurs with business immigration, corporate structures, and tax and legal integration of businesses in Europe.",
+    descriptionRu: "Австрийская компания, сопровождающая предпринимателей в вопросах бизнес-иммиграции, корпоративных структур, налоговой и юридической интеграции бизнеса в Европе.",
+    descriptionEn: "An Austrian company supporting entrepreneurs with business immigration, corporate structures, and the tax and legal integration of businesses in Europe.",
     img: lounge,
     link: "www.axiom-solutions.at",
   },
   {
     name: "SKI4U",
-    descriptionRu: "Туристический и alpine lifestyle-партнёр проекта с многолетним опытом организации премиальных горнолыжных путешествий и отдыха в Альпах.",
-    descriptionEn: "Travel and alpine lifestyle partner of the project, with years of experience organising premium ski journeys and leisure in the Alps.",
+    descriptionRu: "Туристический и alpine lifestyle-партнёр Native Code с многолетним опытом организации премиальных горнолыжных путешествий и отдыха в Альпах. Ski4U обеспечивает систему бронирования и оплаты участия.",
+    descriptionEn: "Native Code's travel and alpine lifestyle partner, with many years of experience organising premium ski trips and holidays in the Alps. Ski4U runs the booking and payment system for participation.",
     img: fire,
     link: "ski4u.com",
   },
@@ -78,13 +80,30 @@ function AboutPage() {
               {isRu ? "О ПРОЕКТЕ" : "ABOUT"}
             </div>
             <h1 className="mt-5 font-extrabold tracking-tight text-navy leading-[1.05] text-4xl sm:text-5xl md:text-6xl uppercase">
-              {isRu ? "Кто создаёт" : "Who creates"}<br />NATIVE CODE
+              {isRu ? "Кто создаёт" : "Who's behind"}<br />NATIVE CODE
             </h1>
             <p className="mt-6 max-w-md text-sm md:text-base text-foreground/75 leading-relaxed whitespace-pre-line">
               {isRu
-                ? "NATIVE CODE создают люди, которые последние годы строят бизнес, запускают проекты и создают новую жизнь в разных странах Европы.\n\nИз этого опыта и появился NATIVE CODE.\n\nСегодня за проектом стоят компании из разных сфер - недвижимости, консалтинга, путешествий и международных событий.\n\nУ каждой компании своя экспертиза.\n\nА NATIVE CODE появился благодаря общему интересу к людям, идеям и новым проектам."
-                : "NATIVE CODE is created by people who, over the past years, have been building businesses, launching projects and creating a new life across different countries in Europe.\n\nFrom that experience NATIVE CODE was born.\n\nToday the project is backed by companies from different fields - real estate, consulting, travel and international events.\n\nEach company has its own expertise.\n\nAnd NATIVE CODE came into being thanks to a shared interest in people, ideas and new projects."}
+                ? "Native Code появился из опыта людей, которые строят бизнес, запускают проекты и создают новую жизнь в разных странах Европы.\n\nПроект объединяет предпринимательский опыт, организацию путешествий и желание собирать людей не на несколько часов, а на несколько дней в одной компании.\n\nВесенний Native Code проходит в Целль-ам-Зее с 30 марта по 4 апреля 2027 года."
+                : "Native Code grew out of the experience of people who build businesses, launch projects and create a new life in different European countries.\n\nThe project brings together entrepreneurial experience, travel organisation and a wish to gather people not for a few hours, but for several days in one company.\n\nThe spring edition of Native Code takes place in Zell am See from 30 March to 4 April 2027."}
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Founders */}
+      <section id="founders" className="py-10 md:py-12 lg:py-14 bg-secondary/40">
+        <div className="container-x">
+          <div className="text-[11px] font-semibold tracking-[0.2em] text-orange">
+            {isRu ? "СОЗДАТЕЛИ" : "THE FOUNDERS"}
+          </div>
+          <h2 className="mt-4 text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy leading-[1.08] max-w-3xl">
+            {isRu ? "Люди за Native Code" : "The people behind Native Code"}
+          </h2>
+          <div className="mt-8 md:mt-10 grid lg:grid-cols-2 gap-5 lg:gap-6 items-start">
+            {founders.map((f) => (
+              <FounderCard key={f.nameEn} founder={f} full />
+            ))}
           </div>
         </div>
       </section>
@@ -96,9 +115,7 @@ function AboutPage() {
             {isRu ? "КОМАНДА ПРОЕКТА" : "PROJECT TEAM"}
           </div>
           <h2 className="mt-4 text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy leading-[1.08] max-w-3xl">
-            {isRu
-              ? "Коллаборация опыта, людей и общей философии"
-              : "A collaboration of experience, people and a shared philosophy"}
+            {isRu ? "Компании и партнёры проекта" : "The project's companies and partners"}
           </h2>
 
           <div className="mt-6 md:mt-8 lg:mt-10 grid md:grid-cols-3 gap-11 md:gap-0 md:border-y md:border-border/45">
@@ -133,8 +150,8 @@ function AboutPage() {
         <div className="container-x py-10 md:py-12 lg:py-14">
           <p className="text-xl md:text-2xl lg:text-3xl font-light leading-snug max-w-3xl">
             {isRu
-              ? "NATIVE CODE - это больше, чем событие. Это среда людей со схожим опытом, скоростью жизни и уровнем задач."
-              : "NATIVE CODE is more than an event. It's a community of people with similar experience, pace of life and scale of tasks."}
+              ? "Native Code — это среда, где несколько дней совместного отдыха дают больше времени на знакомство, чем обычное деловое мероприятие. Горы, общие ужины и деловая программа создают пространство, в котором разговор можно начать вечером и спокойно продолжить на следующий день."
+              : "Native Code is an environment where several days of shared leisure give you more time to get to know people than an ordinary business event. The mountains, shared dinners and the business programme create a space where a conversation can start in the evening and carry on calmly the next day."}
           </p>
 
           <div className="mt-6 md:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-10">

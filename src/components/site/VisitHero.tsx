@@ -1,6 +1,7 @@
 import heroImg from "@/assets/hero-skiers.webp";
 import { useI18n } from "@/lib/i18n";
 import { useContacts } from "@/lib/contacts";
+import { formatPrice, usePrices } from "@/lib/pricing";
 
 export type VisitVariant = "people" | "ski";
 
@@ -28,8 +29,9 @@ const VARIANTS: Record<VisitVariant, { headingSize: string; key: string }> = {
 };
 
 export function VisitHero({ variant }: { variant: VisitVariant }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { whatsappUrl } = useContacts();
+  const { fromPrice } = usePrices();
   const v = VARIANTS[variant];
 
   return (
@@ -68,7 +70,7 @@ export function VisitHero({ variant }: { variant: VisitVariant }) {
               {t("visit.dates")}
             </div>
             <div className="text-base md:text-lg font-semibold text-navy/90 tracking-tight">
-              {t("visit.price")}
+              {t("visit.price", { price: formatPrice(fromPrice, lang) })}
             </div>
           </div>
 

@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as Spring2027RouteImport } from './routes/spring-2027'
 import { Route as SecretSoldenRouteImport } from './routes/secret-solden'
 import { Route as GrandHotelZellAmSeeRouteImport } from './routes/grand-hotel-zell-am-see'
 import { Route as AboutRouteImport } from './routes/about'
@@ -16,6 +17,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as VisitSkiRouteImport } from './routes/visit/ski'
 import { Route as VisitPeopleRouteImport } from './routes/visit/people'
 
+const Spring2027Route = Spring2027RouteImport.update({
+  id: '/spring-2027',
+  path: '/spring-2027',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SecretSoldenRoute = SecretSoldenRouteImport.update({
   id: '/secret-solden',
   path: '/secret-solden',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/grand-hotel-zell-am-see': typeof GrandHotelZellAmSeeRoute
   '/secret-solden': typeof SecretSoldenRoute
+  '/spring-2027': typeof Spring2027Route
   '/visit/people': typeof VisitPeopleRoute
   '/visit/ski': typeof VisitSkiRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/grand-hotel-zell-am-see': typeof GrandHotelZellAmSeeRoute
   '/secret-solden': typeof SecretSoldenRoute
+  '/spring-2027': typeof Spring2027Route
   '/visit/people': typeof VisitPeopleRoute
   '/visit/ski': typeof VisitSkiRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/grand-hotel-zell-am-see': typeof GrandHotelZellAmSeeRoute
   '/secret-solden': typeof SecretSoldenRoute
+  '/spring-2027': typeof Spring2027Route
   '/visit/people': typeof VisitPeopleRoute
   '/visit/ski': typeof VisitSkiRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/grand-hotel-zell-am-see'
     | '/secret-solden'
+    | '/spring-2027'
     | '/visit/people'
     | '/visit/ski'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/grand-hotel-zell-am-see'
     | '/secret-solden'
+    | '/spring-2027'
     | '/visit/people'
     | '/visit/ski'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/grand-hotel-zell-am-see'
     | '/secret-solden'
+    | '/spring-2027'
     | '/visit/people'
     | '/visit/ski'
   fileRoutesById: FileRoutesById
@@ -104,12 +116,20 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   GrandHotelZellAmSeeRoute: typeof GrandHotelZellAmSeeRoute
   SecretSoldenRoute: typeof SecretSoldenRoute
+  Spring2027Route: typeof Spring2027Route
   VisitPeopleRoute: typeof VisitPeopleRoute
   VisitSkiRoute: typeof VisitSkiRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/spring-2027': {
+      id: '/spring-2027'
+      path: '/spring-2027'
+      fullPath: '/spring-2027'
+      preLoaderRoute: typeof Spring2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/secret-solden': {
       id: '/secret-solden'
       path: '/secret-solden'
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   GrandHotelZellAmSeeRoute: GrandHotelZellAmSeeRoute,
   SecretSoldenRoute: SecretSoldenRoute,
+  Spring2027Route: Spring2027Route,
   VisitPeopleRoute: VisitPeopleRoute,
   VisitSkiRoute: VisitSkiRoute,
 }

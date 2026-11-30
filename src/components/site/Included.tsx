@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Bed, Wine, Mountain, PenLine, Users } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
@@ -9,7 +10,8 @@ const items = [
   { icon: Users, k: "inc.5" },
 ];
 
-export function Included() {
+/** `children` (optional) is shown under the note, e.g. the homepage's call to action. */
+export function Included({ children }: { children?: ReactNode }) {
   const { t } = useI18n();
   return (
     <section className="py-6 md:py-10 lg:py-7 xl:py-8">
@@ -27,6 +29,7 @@ export function Included() {
           ))}
         </div>
         <p className="mt-7 text-center text-sm text-info">{t("inc.note")}</p>
+        {children && <div className="mt-7 flex justify-center">{children}</div>}
       </div>
     </section>
   );
