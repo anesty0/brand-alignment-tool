@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 
 type Meta = {
-  title: string;
-  description: string;
+  /** Left as it is when omitted. */
+  title?: string;
+  /** Left as it is when omitted. */
+  description?: string;
   /** Absolute canonical URL for this route. */
   canonical?: string;
 };
@@ -36,15 +38,22 @@ function setMetaContent(selector: string, content: string): () => void {
 export function useDocumentMeta({ title, description, canonical }: Meta) {
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = title;
+    if (title) document.title = title;
 
-    const restores = [
-      setMetaContent('meta[name="description"]', description),
-      setMetaContent('meta[property="og:title"]', title),
-      setMetaContent('meta[property="og:description"]', description),
-      setMetaContent('meta[name="twitter:title"]', title),
-      setMetaContent('meta[name="twitter:description"]', description),
-    ];
+    const restores: (() => void)[] = [];
+    if (title) {
+      restores.push(
+        setMetaContent('meta[property="og:title"]', title),
+        setMetaContent('meta[name="twitter:title"]', title),
+      );
+    }
+    if (description) {
+      restores.push(
+        setMetaContent('meta[name="description"]', description),
+        setMetaContent('meta[property="og:description"]', description),
+        setMetaContent('meta[name="twitter:description"]', description),
+      );
+    }
 
     const canonicalHref = canonical ? `${SITE_ORIGIN}${canonical}` : null;
     let restoreCanonical = () => {};
@@ -72,7 +81,7 @@ export function useDocumentMeta({ title, description, canonical }: Meta) {
     }
 
     return () => {
-      document.title = previousTitle;
+      if (title) document.title = previousTitle;
       restores.forEach((restore) => restore());
       restoreCanonical();
     };
