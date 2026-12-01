@@ -1,10 +1,9 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 
 /**
  * Participation prices: the single source of truth for every price on the site
  * (homepage hero and room cards, /grand-hotel-zell-am-see, /visit/* pages, meta texts).
- * Exception: /spring-2027 shows its own list, SPRING_2027_PRICES below.
  *
  * Every price is PER PERSON for the whole stay (5 nights, breakfast, Native Code programme).
  * Each room has two tiers: 1 guest in the room, or 2 guests sharing it.
@@ -70,35 +69,22 @@ export const PRICE_SCHEDULE: PricePhase[] = [
   },
   {
     // Client: every option goes up by EUR 200 from 1 December 2026 (e.g. 1900 -> 2100).
-    // The verified Ski4U price list (and any new offer codes) has not been supplied yet.
     startsAt: "2026-12-01T00:00:00+01:00",
-    source: "Pending: updated Ski4U / CRO price list from the client.",
-    prices: null,
+    source:
+      "Client's +200 € increase; per-person prices Ski4U charges for the same offer codes, read " +
+      "from each ski4u.com/special-offers/<offer> page on 1 December 2026.",
+    prices: {
+      comfort_1: { price: 2500, offer: "ncgh5" },
+      comfort_2: { price: 2100, offer: "ncgh1" },
+      superior_1: { price: 2700, offer: "ncgh6" },
+      superior_2: { price: 2300, offer: "ncgh2" },
+      deluxe_1: { price: 3100, offer: "ncgh7" },
+      deluxe_2: { price: 2700, offer: "ncgh3" },
+      deluxe_sauna_1: { price: 3400, offer: "ncgh8" },
+      deluxe_sauna_2: { price: 3000, offer: "ncgh4" },
+    },
   },
 ];
-
-/**
- * Prices shown on /spring-2027 only (client request, 1 December 2026). They are the per-person
- * prices Ski4U charges for the same offer codes, read from each ski4u.com/special-offers/<offer>
- * page on 1 December 2026 (5 nights; tier _1 = 1 adult, _2 = 2 adults). Every other page keeps
- * PRICE_SCHEDULE above.
- */
-export const SPRING_2027_PRICES: PriceList = {
-  comfort_1: { price: 2500, offer: "ncgh5" },
-  comfort_2: { price: 2100, offer: "ncgh1" },
-  superior_1: { price: 2700, offer: "ncgh6" },
-  superior_2: { price: 2300, offer: "ncgh2" },
-  deluxe_1: { price: 3100, offer: "ncgh7" },
-  deluxe_2: { price: 2700, offer: "ncgh3" },
-  deluxe_sauna_1: { price: 3400, offer: "ncgh8" },
-  deluxe_sauna_2: { price: 3000, offer: "ncgh4" },
-};
-
-/**
- * A fixed price list for one page: every price inside the provider (hero "from" price, room
- * cards, booking buttons) comes from it instead of PRICE_SCHEDULE. Used by /spring-2027.
- */
-export const PriceListOverride = createContext<PriceList | null>(null);
 
 const SKI4U_OFFERS = "https://ski4u.com/special-offers/";
 
@@ -145,10 +131,8 @@ const MAX_TIMEOUT = 2_147_000_000;
 /**
  * Current prices, re-rendered at the exact moment a new phase starts (also after the tab
  * was in the background or the computer was asleep), so an open page never shows stale prices.
- * Inside a PriceListOverride provider, that page's fixed list is used instead.
  */
 export function usePrices() {
-  const override = useContext(PriceListOverride);
   const [now, setNow] = useState(() => Date.now());
   const next = nextPriceChange(now);
 
@@ -166,6 +150,6 @@ export function usePrices() {
     };
   }, [now, next]);
 
-  const prices = override ?? pricesAt(now);
+  const prices = pricesAt(now);
   return { prices, fromPrice: lowestPrice(prices) };
 }
