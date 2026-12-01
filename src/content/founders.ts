@@ -1,9 +1,12 @@
+import sergeyPhoto from "@/assets/founders/sergey-khomyakov.webp";
+import inessaPhoto from "@/assets/founders/inessa-saukh.webp";
+
 /**
  * Native Code founders, shown on the homepage (short text) and on /about (full text).
  *
- * PHOTOS: no founder photos exist in the project yet. Until one is added, the card shows the
- * founder's initials. To add a photo, put the file in src/assets/, import it here and set
- * `photo` (and `photoPosition` if the face needs re-centring).
+ * PHOTOS: square head-and-shoulders crops (480x480 WebP) of the photos the client supplied on
+ * 1 December 2026, in src/assets/founders/. A founder without `photo` shows their initials
+ * instead. Set `photoPosition` only if a new photo's face needs re-centring.
  */
 export type Founder = {
   nameRu: string;
@@ -29,6 +32,7 @@ export const founders: Founder[] = [
     nameEn: "Sergey Khomyakov",
     initialsRu: "СХ",
     initialsEn: "SK",
+    photo: sergeyPhoto,
     roleRu: "Сооснователь Native Code",
     roleEn: "Co-founder of Native Code",
     shortRu: [
@@ -53,6 +57,7 @@ export const founders: Founder[] = [
     nameEn: "Inessa Saukh",
     initialsRu: "ИС",
     initialsEn: "IS",
+    photo: inessaPhoto,
     roleRu: "Сооснователь Native Code",
     roleEn: "Co-founder of Native Code",
     shortRu: [
