@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { ArrowDown } from "lucide-react";
-import { Navbar } from "@/components/site/Navbar";
 import { Included } from "@/components/site/Included";
 import { CtaBanners } from "@/components/site/CtaBanners";
 import { Footer } from "@/components/site/Footer";
 import { useI18n } from "@/lib/i18n";
 import { HOME_SECTIONS } from "@/lib/sections";
+import { HomeNavbar } from "./HomeNavbar";
 import { HomeHero } from "./HomeHero";
 import { TripAbout } from "./TripAbout";
 import { Participants } from "./Participants";
@@ -21,10 +21,11 @@ import { FinalCta } from "./FinalCta";
 import { anchorOffset, primaryCtaClass } from "./ui";
 
 /**
- * The two homepage versions used for the Meta ads A/B test. They share every section, text,
+ * The spring 2027 landing page for Meta ads, in two versions. They share every section, text,
  * price and booking link; they differ only in the hero:
- * - "countdown" (version A, `/`): adds the price-rise countdown.
+ * - "countdown" (version A, `/spring-2027-countdown`): adds the price-rise countdown.
  * - "standard" (version B, `/spring-2027`): no countdown and no urgency message.
+ * The site's own homepage (`/`) is separate: `routes/index.tsx`.
  */
 export type HomeVariant = "countdown" | "standard";
 
@@ -39,7 +40,7 @@ export function HomePage({ variant }: { variant: HomeVariant }) {
 
   return (
     <main className="min-h-screen bg-background text-foreground" data-landing-variant={variant}>
-      <Navbar sections={HOME_SECTIONS} />
+      <HomeNavbar sections={HOME_SECTIONS} />
       <HomeHero countdown={variant === "countdown"} />
       <TripAbout />
       <Participants />
@@ -61,7 +62,7 @@ export function HomePage({ variant }: { variant: HomeVariant }) {
       <FaqSection />
       <FinalCta />
       <CtaBanners />
-      <Footer inPageLinks />
+      <Footer inPageLinks aboutKey="home.nav.about" />
     </main>
   );
 }

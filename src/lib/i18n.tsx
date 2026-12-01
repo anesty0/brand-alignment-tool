@@ -6,14 +6,14 @@ type Dict = Record<string, string>;
 
 const ru: Dict = {
   // Nav
-  "nav.about": "О ПОЕЗДКЕ",
+  "nav.about": "О СОБЫТИИ",
   "nav.participants": "КТО ЕДЕТ",
   "nav.program": "ПРОГРАММА",
   "nav.hotels": "ПРОЖИВАНИЕ",
   "nav.alps": "ALPS CONNECT",
   "nav.project": "О СОЗДАТЕЛЯХ",
   "nav.faq": "FAQ",
-  "nav.cta": "ВАРИАНТЫ УЧАСТИЯ",
+  "nav.cta": "ЗАБРОНИРОВАТЬ УЧАСТИЕ",
   "brand.line2": "КЛУБ ПРЕДПРИНИМАТЕЛЕЙ",
   "brand.hero": "SKI FINALE 2027",
 
@@ -196,7 +196,10 @@ const ru: Dict = {
   "grand.metaTitle": "Grand Hotel Zell am See - номера и цены - Native Code",
   "grand.metaDesc": "Grand Hotel Zell am See 4★ Superior: выберите номер для Native Code Ski Finale 2027. 30 марта – 4 апреля 2027, 5 ночей с завтраками и участием в программе.",
 
-  // Homepage (spring 2027 funnel)
+  // Spring 2027 landing pages (/spring-2027, /spring-2027-countdown)
+  "home.nav.about": "О ПОЕЗДКЕ",
+  "home.nav.project": "О СОЗДАТЕЛЯХ",
+  "home.nav.cta": "ВАРИАНТЫ УЧАСТИЯ",
   "home.cta.options": "Посмотреть варианты участия",
   "home.hero.place": "Целль-ам-Зее · Австрия",
   "home.hero.dates": "30 марта – 4 апреля 2027",
@@ -294,14 +297,14 @@ const ru: Dict = {
 };
 
 const en: Dict = {
-  "nav.about": "THE TRIP",
+  "nav.about": "ABOUT",
   "nav.participants": "WHO'S COMING",
   "nav.program": "PROGRAM",
   "nav.hotels": "ACCOMMODATION",
   "nav.alps": "ALPS CONNECT",
-  "nav.project": "FOUNDERS",
+  "nav.project": "ABOUT THE PROJECT",
   "nav.faq": "FAQ",
-  "nav.cta": "PARTICIPATION OPTIONS",
+  "nav.cta": "BOOK PARTICIPATION",
   "brand.line2": "ENTREPRENEURS CLUB",
   "brand.hero": "SKI FINALE 2027",
 
@@ -474,7 +477,10 @@ const en: Dict = {
   "grand.metaTitle": "Grand Hotel Zell am See - Rooms and Prices - Native Code",
   "grand.metaDesc": "Grand Hotel Zell am See 4★ Superior: choose your room for Native Code Ski Finale 2027. 30 March – 4 April 2027, 5 nights with breakfast and programme participation.",
 
-  // Homepage (spring 2027 funnel)
+  // Spring 2027 landing pages (/spring-2027, /spring-2027-countdown)
+  "home.nav.about": "THE TRIP",
+  "home.nav.project": "FOUNDERS",
+  "home.nav.cta": "PARTICIPATION OPTIONS",
   "home.cta.options": "See participation options",
   "home.hero.place": "Zell am See · Austria",
   "home.hero.dates": "30 March – 4 April 2027",

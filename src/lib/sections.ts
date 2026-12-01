@@ -1,4 +1,4 @@
-/** Destinations the header links to. Each one is a section of the homepage. */
+/** Destinations the spring 2027 landing header links to. Each one is a section of that page. */
 export type NavTarget =
   | "about"
   | "participants"
@@ -10,11 +10,11 @@ export type NavTarget =
 
 /**
  * Sections the current page renders itself, mapped to their element ids. Header links to these
- * scroll within the page; every other link leads to the homepage section instead.
+ * scroll within the page.
  */
 export type PageSections = Partial<Record<NavTarget, string>>;
 
-/** The homepage (both versions): every section id is the destination's own name. */
+/** The spring 2027 landing page (both versions): every section id is the destination's own name. */
 export const HOME_SECTIONS: PageSections = {
   about: "about",
   participants: "participants",
@@ -23,15 +23,4 @@ export const HOME_SECTIONS: PageSections = {
   options: "options",
   founders: "founders",
   faq: "faq",
-};
-
-/**
- * The /visit/* pages. Their own hotel block (#hotels) is also where the header's participation
- * button leads; the other header links go to the homepage.
- */
-export const VISIT_SECTIONS: PageSections = {
-  about: "about",
-  program: "program",
-  hotels: "hotels",
-  options: "hotels",
 };
