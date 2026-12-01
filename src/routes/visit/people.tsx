@@ -14,7 +14,6 @@ import { ContactsContext, VISIT_CONTACTS } from "@/lib/contacts";
 import { useI18n } from "@/lib/i18n";
 import { formatPrice, usePrices } from "@/lib/pricing";
 import { useDocumentMeta } from "@/lib/useDocumentMeta";
-import { VISIT_SECTIONS } from "@/lib/sections";
 
 export const Route = createFileRoute("/visit/people")({
   component: VisitPeoplePage,
@@ -37,7 +36,7 @@ function VisitPeoplePage() {
   return (
     <ContactsContext.Provider value={VISIT_CONTACTS}>
       <main className="min-h-screen bg-background text-foreground">
-        <Navbar sections={VISIT_SECTIONS} />
+        <Navbar inPageLinks />
         <VisitHero variant="people" />
         <About />
         <Program />

@@ -7,9 +7,9 @@ export const Route = createFileRoute("/spring-2027")({
 });
 
 /**
- * Homepage, version B: the same page as `/` without the countdown, for the Meta ads A/B test.
- * Its own URL keeps the two versions apart in analytics; the canonical points at `/` so search
- * engines treat it as the homepage rather than a duplicate.
+ * Spring 2027 landing page, version B: no countdown, for the Meta ads A/B test (version A, with
+ * the countdown, is /spring-2027-countdown). Its own URL keeps the versions apart in analytics;
+ * the canonical points at the homepage so search engines do not index the ad page separately.
  */
 function SpringPage() {
   useDocumentMeta({ canonical: "/" });

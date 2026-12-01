@@ -16,7 +16,7 @@ import hotel09 from "@/assets/zell/hotel-09.webp";
 import hotel10 from "@/assets/zell/hotel-10.webp";
 import { useI18n } from "@/lib/i18n";
 import { useContacts } from "@/lib/contacts";
-import { formatPrice, usePrices } from "@/lib/pricing";
+import { usePrices } from "@/lib/pricing";
 
 /** Carousel order as supplied by the client. */
 const gallery = [
@@ -78,13 +78,13 @@ export function Hotels() {
 
 function PriceAndActions({ whatsappUrl, t }: { whatsappUrl: string; t: (k: string) => string }) {
   // Lowest per-person price across the Grand Hotel room options, from the shared price list.
+  // Written "1900 €" in both languages, as this block always has.
   const { fromPrice } = usePrices();
-  const { lang } = useI18n();
   return (
     <div className="lg:mt-6">
       <div className="flex items-baseline gap-2">
         <span className="text-orange font-extrabold text-3xl md:text-4xl tracking-tight">
-          {formatPrice(fromPrice, lang)}
+          {`${fromPrice} €`}
         </span>
         <span className="text-sm text-muted-foreground">{t("hotels.perPerson")}</span>
       </div>

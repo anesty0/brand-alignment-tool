@@ -2,7 +2,14 @@ import { Instagram, Facebook, Send, MessageCircle, Mail } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useContacts } from "@/lib/contacts";
 
-export function Footer({ inPageLinks = false }: { inPageLinks?: boolean }) {
+/** `aboutKey` (optional) relabels the "about" link; the spring 2027 landing pages pass their own. */
+export function Footer({
+  inPageLinks = false,
+  aboutKey = "nav.about",
+}: {
+  inPageLinks?: boolean;
+  aboutKey?: string;
+}) {
   const { t } = useI18n();
   const { whatsappUrl, telegramUrl, email, instagramUrl, facebookUrl } = useContacts();
 
@@ -28,7 +35,7 @@ export function Footer({ inPageLinks = false }: { inPageLinks?: boolean }) {
         <div className="text-sm">
           <div className="font-semibold text-white mb-3">{t("footer.nav")}</div>
           <ul className="space-y-2 text-white/70">
-            <li><a href={sectionHref("#about")} className="hover:text-orange transition">{t("nav.about")}</a></li>
+            <li><a href={sectionHref("#about")} className="hover:text-orange transition">{t(aboutKey)}</a></li>
             <li><a href={sectionHref("#program")} className="hover:text-orange transition">{t("nav.program")}</a></li>
             <li><a href={sectionHref("#hotels")} className="hover:text-orange transition">{t("nav.hotels")}</a></li>
             <li><a href={sectionHref("#alps")} className="hover:text-orange transition">{t("nav.alps")}</a></li>
