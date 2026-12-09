@@ -16,10 +16,17 @@ const navItems: { to: NavTarget; k: string }[] = [
 ];
 
 /**
- * Header of the spring 2027 landing pages (/spring-2027 and /spring-2027-countdown). The rest
- * of the site keeps the original header in `components/site/Navbar.tsx`.
+ * Header of the spring 2027 landing pages (/spring-2027, /spring-2027-countdown and /meeting). The
+ * rest of the site keeps the original header in `components/site/Navbar.tsx`. `ctaKey` relabels
+ * the participation button (its target comes from `sections.options`).
  */
-export function HomeNavbar({ sections }: { sections?: PageSections }) {
+export function HomeNavbar({
+  sections,
+  ctaKey = "home.nav.cta",
+}: {
+  sections?: PageSections;
+  ctaKey?: string;
+}) {
   const [open, setOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState(false);
   const { lang, setLang, t } = useI18n();
@@ -131,7 +138,7 @@ export function HomeNavbar({ sections }: { sections?: PageSections }) {
         <div className="flex items-center gap-2 lg:gap-2 xl:gap-3 shrink-0">
           <LangSwitch className="hidden sm:inline-flex shrink-0" />
           <a href={ctaHref} className="hidden md:inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground px-3 lg:px-3 xl:px-5 py-2.5 text-[10.5px] xl:text-[11px] font-semibold tracking-[0.08em] xl:tracking-[0.1em] hover:brightness-110 transition shadow-[var(--shadow-soft)] whitespace-nowrap shrink-0">
-            {t("home.nav.cta")}
+            {t(ctaKey)}
           </a>
           <button className="lg:hidden p-2 -mr-2 text-navy" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
             {open ? <X size={22} /> : <Menu size={22} />}
@@ -145,7 +152,7 @@ export function HomeNavbar({ sections }: { sections?: PageSections }) {
             <div className="mt-3 flex items-center justify-between gap-3">
               <LangSwitch />
               <a href={ctaHref} onClick={() => setOpen(false)} className="inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground px-5 py-3 text-[11px] font-semibold tracking-[0.1em]">
-                {t("home.nav.cta")}
+                {t(ctaKey)}
               </a>
             </div>
           </div>

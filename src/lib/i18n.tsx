@@ -294,6 +294,29 @@ const ru: Dict = {
   "home.final.kicker": "Native Code · Весна 2027",
   "home.final.title": "30 марта – 4 апреля. Поехали в Целль-ам-Зее.",
   "home.final.text": "Пять ночей в Grand Hotel, катание на Китцштайнхорне и несколько дней вместе с предпринимателями из разных стран Европы.",
+
+  // /meeting landing page (online meeting funnel)
+  "meeting.nav.cta": "ВЫБРАТЬ ВРЕМЯ ВСТРЕЧИ",
+  "meeting.cta": "Выбрать время встречи",
+  "meeting.facts": "30 минут · Онлайн · Бесплатно",
+  "meeting.hero.desc": "Познакомьтесь с Native Code на индивидуальной онлайн-встрече. Расскажем о поездке, участниках и программе, ответим на ваши вопросы и поможем определиться с форматом участия.",
+  "meeting.hero.more": "Подробнее о поездке",
+  "meeting.section.title": "Давайте познакомимся",
+  "meeting.section.text": "Если вы рассматриваете участие в Native Code, приглашаем вас на индивидуальную онлайн-встречу. Познакомимся, расскажем о весеннем выезде в Австрию и обсудим все вопросы, которые важны именно вам.",
+  "meeting.host.name": "Евгений Игнатчик",
+  "meeting.host.initials": "ЕИ",
+  "meeting.host.role": "Менеджер проекта Native Code",
+  "meeting.host.duration": "30 минут · Онлайн",
+  "meeting.calendar.label": "Календарь для записи на встречу",
+  "meeting.calendar.error": "Не удалось загрузить календарь. Откройте его в отдельном окне по ссылке ниже.",
+  "meeting.free": "Встреча бесплатная и ни к чему вас не обязывает.",
+  "meeting.fallback": "Открыть календарь в отдельном окне",
+  "meeting.options.title": "Варианты участия",
+  "meeting.options.priceHeader": "Стоимость участия",
+  "meeting.options.discuss": "Обсудить участие",
+  "meeting.options.help": "Если вы ещё не определились с категорией номера или форматом участия, мы поможем подобрать подходящий вариант на индивидуальной встрече.",
+  "meeting.final.title": "Познакомимся до встречи в Альпах?",
+  "meeting.final.text": "Выберите удобное время для индивидуальной онлайн-встречи. Расскажем подробнее о Native Code, обсудим ваше участие и ответим на вопросы.",
 };
 
 const en: Dict = {
@@ -575,6 +598,29 @@ const en: Dict = {
   "home.final.kicker": "Native Code · Spring 2027",
   "home.final.title": "30 March – 4 April. Let's go to Zell am See.",
   "home.final.text": "Five nights at the Grand Hotel, skiing on the Kitzsteinhorn and several days together with entrepreneurs from across Europe.",
+
+  // /meeting landing page (online meeting funnel)
+  "meeting.nav.cta": "CHOOSE A MEETING TIME",
+  "meeting.cta": "Choose a meeting time",
+  "meeting.facts": "30 minutes · Online · Free",
+  "meeting.hero.desc": "Get to know Native Code in a one-to-one online meeting. We'll tell you about the trip, the participants and the programme, answer your questions and help you choose how to take part.",
+  "meeting.hero.more": "More about the trip",
+  "meeting.section.title": "Let's get to know each other",
+  "meeting.section.text": "If you are thinking about joining Native Code, we invite you to a one-to-one online meeting. We'll introduce ourselves, tell you about the spring trip to Austria and go through every question that matters to you.",
+  "meeting.host.name": "Evgeny Ignatchik",
+  "meeting.host.initials": "EI",
+  "meeting.host.role": "Native Code project manager",
+  "meeting.host.duration": "30 minutes · Online",
+  "meeting.calendar.label": "Meeting booking calendar",
+  "meeting.calendar.error": "The calendar could not be loaded. Please open it in a new window using the link below.",
+  "meeting.free": "The meeting is free and doesn't commit you to anything.",
+  "meeting.fallback": "Open the calendar in a new window",
+  "meeting.options.title": "Participation options",
+  "meeting.options.priceHeader": "Price per person",
+  "meeting.options.discuss": "Discuss participation",
+  "meeting.options.help": "If you haven't decided on a room category or how you'd like to take part yet, we'll help you find the right option in a one-to-one meeting.",
+  "meeting.final.title": "Shall we meet before the Alps?",
+  "meeting.final.text": "Choose a convenient time for a one-to-one online meeting. We'll tell you more about Native Code, discuss your participation and answer your questions.",
 };
 
 const dicts: Record<Lang, Dict> = { ru, en };

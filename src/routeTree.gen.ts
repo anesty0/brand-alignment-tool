@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as Spring2027CountdownRouteImport } from './routes/spring-2027-countdown'
 import { Route as Spring2027RouteImport } from './routes/spring-2027'
 import { Route as SecretSoldenRouteImport } from './routes/secret-solden'
+import { Route as MeetingRouteImport } from './routes/meeting'
 import { Route as GrandHotelZellAmSeeRouteImport } from './routes/grand-hotel-zell-am-see'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -31,6 +32,11 @@ const Spring2027Route = Spring2027RouteImport.update({
 const SecretSoldenRoute = SecretSoldenRouteImport.update({
   id: '/secret-solden',
   path: '/secret-solden',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeetingRoute = MeetingRouteImport.update({
+  id: '/meeting',
+  path: '/meeting',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GrandHotelZellAmSeeRoute = GrandHotelZellAmSeeRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/grand-hotel-zell-am-see': typeof GrandHotelZellAmSeeRoute
+  '/meeting': typeof MeetingRoute
   '/secret-solden': typeof SecretSoldenRoute
   '/spring-2027': typeof Spring2027Route
   '/spring-2027-countdown': typeof Spring2027CountdownRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/grand-hotel-zell-am-see': typeof GrandHotelZellAmSeeRoute
+  '/meeting': typeof MeetingRoute
   '/secret-solden': typeof SecretSoldenRoute
   '/spring-2027': typeof Spring2027Route
   '/spring-2027-countdown': typeof Spring2027CountdownRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/grand-hotel-zell-am-see': typeof GrandHotelZellAmSeeRoute
+  '/meeting': typeof MeetingRoute
   '/secret-solden': typeof SecretSoldenRoute
   '/spring-2027': typeof Spring2027Route
   '/spring-2027-countdown': typeof Spring2027CountdownRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/grand-hotel-zell-am-see'
+    | '/meeting'
     | '/secret-solden'
     | '/spring-2027'
     | '/spring-2027-countdown'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/grand-hotel-zell-am-see'
+    | '/meeting'
     | '/secret-solden'
     | '/spring-2027'
     | '/spring-2027-countdown'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/grand-hotel-zell-am-see'
+    | '/meeting'
     | '/secret-solden'
     | '/spring-2027'
     | '/spring-2027-countdown'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   GrandHotelZellAmSeeRoute: typeof GrandHotelZellAmSeeRoute
+  MeetingRoute: typeof MeetingRoute
   SecretSoldenRoute: typeof SecretSoldenRoute
   Spring2027Route: typeof Spring2027Route
   Spring2027CountdownRoute: typeof Spring2027CountdownRoute
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/secret-solden'
       fullPath: '/secret-solden'
       preLoaderRoute: typeof SecretSoldenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meeting': {
+      id: '/meeting'
+      path: '/meeting'
+      fullPath: '/meeting'
+      preLoaderRoute: typeof MeetingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/grand-hotel-zell-am-see': {
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   GrandHotelZellAmSeeRoute: GrandHotelZellAmSeeRoute,
+  MeetingRoute: MeetingRoute,
   SecretSoldenRoute: SecretSoldenRoute,
   Spring2027Route: Spring2027Route,
   Spring2027CountdownRoute: Spring2027CountdownRoute,
