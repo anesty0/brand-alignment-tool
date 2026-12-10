@@ -267,8 +267,8 @@ function ski4uLink(target: EventTarget | null): HTMLAnchorElement | null {
 }
 
 /**
- * Meta Pixel events need Marketing consent. Cookiebot only runs the Pixel after that consent, but
- * once it has run, fbq stays defined if the visitor later withdraws it, so check consent too.
+ * Meta Pixel events need Marketing consent. Cookiebot only runs the Pixel after that consent, and
+ * a withdrawal reloads the page, but fbq stays defined until that reload, so check consent too.
  */
 function marketingConsent(): boolean {
   return !!(window as CookiebotWindow).Cookiebot?.consent?.marketing;

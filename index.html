@@ -55,8 +55,12 @@
     </script>
     <!-- End Google Tag Manager -->
 
-    <!-- Meta Pixel Code -->
-    <script>
+    <!-- Meta Pixel, loaded only once the visitor allows Marketing cookies. type="text/plain"
+         keeps the browser from running it (so neither fbevents.js nor a PageView is requested
+         before consent); Cookiebot runs it when the consent is given, on this page or on a
+         later visit. If the consent is withdrawn, the page reloads to stop it
+         (src/lib/consentReload.ts). -->
+    <script type="text/plain" data-cookieconsent="marketing">
       !(function (f, b, e, v, n, t, s) {
         if (f.fbq) return;
         n = f.fbq = function () {
