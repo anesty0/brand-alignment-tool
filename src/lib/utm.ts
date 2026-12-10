@@ -11,7 +11,9 @@
  *    link is clicked, so it works for links anywhere on the site). Missing tags are filled
  *    with defaults so Ski4U can always see the visit came from Native Code.
  * 4. Each click on a Ski4U link is reported to Google Tag Manager (event "ski4u_click") and,
- *    for room bookings, to the Meta Pixel (InitiateCheckout with the price).
+ *    for room bookings, to the Meta Pixel (InitiateCheckout with the price, Marketing consent
+ *    only). This is the site's only InitiateCheckout: the GTM tag that sent a second one is
+ *    paused.
  */
 
 const UTM_KEYS = [
@@ -264,6 +266,14 @@ function ski4uLink(target: EventTarget | null): HTMLAnchorElement | null {
   }
 }
 
+/**
+ * Meta Pixel events need Marketing consent. Cookiebot only runs the Pixel after that consent, and
+ * a withdrawal reloads the page, but fbq stays defined until that reload, so check consent too.
+ */
+function marketingConsent(): boolean {
+  return !!(window as CookiebotWindow).Cookiebot?.consent?.marketing;
+}
+
 function report(a: HTMLAnchorElement) {
   const w = window as CookiebotWindow;
   const d = a.dataset;
@@ -282,7 +292,9 @@ function report(a: HTMLAnchorElement) {
     currency: price ? "EUR" : undefined,
     ...tags,
   });
-  if (d.offer && typeof w.fbq === "function") {
+  // The only InitiateCheckout for Ski4U offers: the GTM container's own Meta tag for these
+  // clicks is paused, so this event is not counted twice.
+  if (d.offer && marketingConsent() && typeof w.fbq === "function") {
     w.fbq("track", "InitiateCheckout", {
       content_name: d.room,
       content_ids: [d.offer],
