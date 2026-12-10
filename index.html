@@ -39,7 +39,8 @@
     <!-- Google Tag Manager, loaded only once the visitor allows Statistics cookies (Basic
          Consent Mode: no Google Analytics request at all before that). type="text/plain" keeps
          the browser from running it; Cookiebot runs it when the consent is given, on this page
-         or on a later visit. -->
+         or on a later visit. If the consent is withdrawn, the page reloads to stop it
+         (src/lib/consentReload.ts). -->
     <script type="text/plain" data-cookieconsent="statistics">
       (function (w, d, s, l, i) {
         w[l] = w[l] || [];

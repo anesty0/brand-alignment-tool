@@ -5,10 +5,12 @@ import { RouterProvider } from "@tanstack/react-router";
 import "./styles.css";
 import { getRouter } from "./router";
 import { captureUtm, installSki4uTracking } from "./lib/utm";
+import { installStatisticsWithdrawalReload } from "./lib/consentReload";
 
 // Remember campaign tags from the landing URL before the router normalises it.
 captureUtm();
 installSki4uTracking();
+installStatisticsWithdrawalReload();
 
 const router = getRouter();
 

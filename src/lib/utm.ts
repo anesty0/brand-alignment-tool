@@ -11,8 +11,9 @@
  *    link is clicked, so it works for links anywhere on the site). Missing tags are filled
  *    with defaults so Ski4U can always see the visit came from Native Code.
  * 4. Each click on a Ski4U link is reported to Google Tag Manager (event "ski4u_click") and,
- *    for room bookings, to the Meta Pixel (InitiateCheckout with the price), exactly once:
- *    see gtmSendsInitiateCheckout().
+ *    for room bookings, to the Meta Pixel (InitiateCheckout with the price, Marketing consent
+ *    only). This is the site's only InitiateCheckout: the GTM tag that sent a second one is
+ *    paused.
  */
 
 const UTM_KEYS = [
@@ -140,7 +141,6 @@ type CookiebotWindow = Window & {
   Cookiebot?: { consent?: { statistics?: boolean; marketing?: boolean } };
   dataLayer?: unknown[];
   fbq?: (...args: unknown[]) => void;
-  google_tag_manager?: Record<string, unknown>;
 };
 
 function hasConsent(): boolean {
@@ -267,22 +267,11 @@ function ski4uLink(target: EventTarget | null): HTMLAnchorElement | null {
 }
 
 /**
- * The site's GTM container has its own Meta tag that sends InitiateCheckout for every click on
- * a ski4u.com/special-offers/ link on nativecode.club (link-click trigger, tag "fbq trackSingle
- * InitiateCheckout"). GTM runs only after Statistics consent. When it runs, its tag covers the
- * click and the site must not send a second event; otherwise the site sends it. If that GTM tag
- * is ever paused or removed, delete this check so the site sends the event every time.
+ * Meta Pixel events need Marketing consent. Cookiebot only runs the Pixel after that consent, but
+ * once it has run, fbq stays defined if the visitor later withdraws it, so check consent too.
  */
-const GTM_ID = "GTM-5VSD7FW5";
-const GTM_OFFER_LINK = /ski4u\.com\/special-offers\//;
-
-function gtmSendsInitiateCheckout(a: HTMLAnchorElement): boolean {
-  const w = window as CookiebotWindow;
-  return (
-    !!w.google_tag_manager?.[GTM_ID] &&
-    /(^|\.)nativecode\.club$/i.test(window.location.hostname) &&
-    GTM_OFFER_LINK.test(a.href)
-  );
+function marketingConsent(): boolean {
+  return !!(window as CookiebotWindow).Cookiebot?.consent?.marketing;
 }
 
 function report(a: HTMLAnchorElement) {
@@ -303,7 +292,9 @@ function report(a: HTMLAnchorElement) {
     currency: price ? "EUR" : undefined,
     ...tags,
   });
-  if (d.offer && typeof w.fbq === "function" && !gtmSendsInitiateCheckout(a)) {
+  // The only InitiateCheckout for Ski4U offers: the GTM container's own Meta tag for these
+  // clicks is paused, so this event is not counted twice.
+  if (d.offer && marketingConsent() && typeof w.fbq === "function") {
     w.fbq("track", "InitiateCheckout", {
       content_name: d.room,
       content_ids: [d.offer],
