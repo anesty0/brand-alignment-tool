@@ -10,8 +10,17 @@ const cards = [
   { k: "home.about.c3", img: conversation },
 ];
 
-/** "Что это за поездка": what the five days are, in three cards. */
-export function TripAbout() {
+/**
+ * "Что это за поездка": what the five days are, in three cards. The button leads to the
+ * participation options unless a page passes its own target and label (i18n key).
+ */
+export function TripAbout({
+  ctaHref = "#options",
+  ctaKey = "home.cta.options",
+}: {
+  ctaHref?: string;
+  ctaKey?: string;
+}) {
   const { t } = useI18n();
   return (
     <section id="about" className={`${anchorOffset} ${sectionY}`}>
@@ -51,8 +60,8 @@ export function TripAbout() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <a href="#options" className={primaryCtaClass}>
-            {t("home.cta.options")}
+          <a href={ctaHref} className={primaryCtaClass}>
+            {t(ctaKey)}
           </a>
         </div>
       </div>

@@ -1,9 +1,9 @@
 import d1 from "@/assets/zell/program-day1.webp";
 import d2 from "@/assets/zell/program-day2.webp";
 import d3 from "@/assets/zell/program-day3.webp";
-import d4 from "@/assets/zell/program-day4.webp";
+import d4 from "@/assets/zell/program-day4-restaurant.webp";
 import d5 from "@/assets/zell/program-day5.webp";
-import d6 from "@/assets/zell/program-day6.webp";
+import d6 from "@/assets/zell/program-day6-hotel-winter.webp";
 import { useI18n } from "@/lib/i18n";
 import { pdfButtonClass } from "./pdfButtonStyles";
 

@@ -11,6 +11,13 @@ import { rooms, type Room } from "@/content/rooms";
 type T = (k: string) => string;
 
 /**
+ * Optional replacement for the Ski4U booking buttons (used by /meeting): the prices are still
+ * listed, and a single button per room leads to `href` instead of Ski4U. i18n keys for the
+ * column header and the button label.
+ */
+export type RoomAction = { href: string; headerKey: string; labelKey: string };
+
+/**
  * The room cards with their per-person prices and Ski4U booking buttons, plus a photo viewer
  * for every room picture. Rendered by the homepage options section and by
  * /grand-hotel-zell-am-see, so both always show the same rooms, prices and booking links.
@@ -19,7 +26,13 @@ type T = (k: string) => string;
  * `helpBanners` adds the "need help choosing?" banner after the first room and after the list
  * (the room page); the homepage places a single banner itself.
  */
-export function RoomList({ helpBanners = true }: { helpBanners?: boolean }) {
+export function RoomList({
+  helpBanners = true,
+  action,
+}: {
+  helpBanners?: boolean;
+  action?: RoomAction;
+}) {
   const { t, lang } = useI18n();
   const isRu = lang === "ru";
   const { prices } = usePrices();
@@ -46,6 +59,7 @@ export function RoomList({ helpBanners = true }: { helpBanners?: boolean }) {
               prices={prices}
               isRu={isRu}
               t={t}
+              action={action}
               onOpen={(img) => setOpenIndex(i * 2 + img)}
               thumbRef={(img, el) => {
                 thumbs.current[i * 2 + img] = el;
@@ -95,6 +109,7 @@ function RoomCard({
   prices,
   isRu,
   t,
+  action,
   onOpen,
   thumbRef,
 }: {
@@ -102,6 +117,7 @@ function RoomCard({
   prices: PriceList;
   isRu: boolean;
   t: T;
+  action?: RoomAction;
   onOpen: (imageIndex: number) => void;
   thumbRef: (imageIndex: number, el: HTMLElement | null) => void;
 }) {
@@ -156,41 +172,68 @@ function RoomCard({
         {/* Prices */}
         <div className="px-4 py-4 lg:py-2 lg:pl-6 xl:pl-8 lg:pr-0 bg-secondary/30 lg:bg-transparent border-t lg:border-t-0 lg:border-l border-border/60 flex flex-col justify-center">
           <div className="text-[11px] font-semibold tracking-[0.14em] text-navy/70 uppercase">
-            {t("grand.bookHeader")}
+            {t(action ? action.headerKey : "grand.bookHeader")}
           </div>
-          <div className="mt-3 space-y-2">
-            {room.tiers.map((tier) => {
-              const { price, offer } = prices[tier.tier];
-              const label = `${t(tier.guestsKey)} - ${price}€ ${t("grand.perPerson")}`;
-              const placement = `${room.slug}_${tier.guests}${tier.guests > 1 ? "guests" : "guest"}`;
-              const base =
-                "w-full inline-flex items-center justify-center text-center text-sm font-semibold px-4 py-2.5 rounded-md bg-primary text-primary-foreground";
-              return ONLINE_BOOKING_ENABLED ? (
-                <a
-                  key={tier.guestsKey}
-                  href={withUtm(ski4uBookingUrl(offer), placement)}
-                  data-placement={placement}
-                  data-room={room.nameEn ?? room.name}
-                  data-guests={tier.guests}
-                  data-offer={offer}
-                  data-price={price}
-                  target="_blank"
-                  rel="noopener"
-                  className={`${base} hover:brightness-110 transition`}
-                >
-                  {label}
-                </a>
-              ) : (
-                <div key={tier.guestsKey} aria-disabled="true" className={`${base} cursor-default`}>
-                  {label}
-                </div>
-              );
-            })}
-          </div>
-          <div className="mt-3 inline-flex items-start gap-1.5 text-xs text-muted-foreground leading-snug">
-            <Zap size={14} className="text-orange shrink-0" />
-            <span>{t("grand.bookNote")}</span>
-          </div>
+          {action ? (
+            <>
+              <div className="mt-3 space-y-2">
+                {room.tiers.map((tier) => (
+                  <div
+                    key={tier.guestsKey}
+                    className="w-full text-center text-sm font-semibold px-4 py-2.5 rounded-md border border-primary/40 bg-background text-navy"
+                  >
+                    {`${t(tier.guestsKey)} - ${prices[tier.tier].price}€ ${t("grand.perPerson")}`}
+                  </div>
+                ))}
+              </div>
+              <a
+                href={action.href}
+                className="mt-3 w-full inline-flex items-center justify-center text-center text-sm font-semibold px-4 py-2.5 rounded-md bg-primary text-primary-foreground hover:brightness-110 transition"
+              >
+                {t(action.labelKey)}
+              </a>
+            </>
+          ) : (
+            <>
+              <div className="mt-3 space-y-2">
+                {room.tiers.map((tier) => {
+                  const { price, offer } = prices[tier.tier];
+                  const label = `${t(tier.guestsKey)} - ${price}€ ${t("grand.perPerson")}`;
+                  const placement = `${room.slug}_${tier.guests}${tier.guests > 1 ? "guests" : "guest"}`;
+                  const base =
+                    "w-full inline-flex items-center justify-center text-center text-sm font-semibold px-4 py-2.5 rounded-md bg-primary text-primary-foreground";
+                  return ONLINE_BOOKING_ENABLED ? (
+                    <a
+                      key={tier.guestsKey}
+                      href={withUtm(ski4uBookingUrl(offer), placement)}
+                      data-placement={placement}
+                      data-room={room.nameEn ?? room.name}
+                      data-guests={tier.guests}
+                      data-offer={offer}
+                      data-price={price}
+                      target="_blank"
+                      rel="noopener"
+                      className={`${base} hover:brightness-110 transition`}
+                    >
+                      {label}
+                    </a>
+                  ) : (
+                    <div
+                      key={tier.guestsKey}
+                      aria-disabled="true"
+                      className={`${base} cursor-default`}
+                    >
+                      {label}
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="mt-3 inline-flex items-start gap-1.5 text-xs text-muted-foreground leading-snug">
+                <Zap size={14} className="text-orange shrink-0" />
+                <span>{t("grand.bookNote")}</span>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </article>

@@ -24,3 +24,6 @@ export const HOME_SECTIONS: PageSections = {
   founders: "founders",
   faq: "faq",
 };
+
+/** /meeting: the same sections, but the header's participation button leads to the meeting booking. */
+export const MEETING_SECTIONS: PageSections = { ...HOME_SECTIONS, options: "meeting" };
