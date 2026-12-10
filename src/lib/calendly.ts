@@ -5,7 +5,58 @@
  * - The script is loaded on demand, once per page load, only by the /meeting page.
  * - The visitor's UTM tags are read from the current URL and handed to Calendly, both to the
  *   inline widget and to the "open in a new window" link, so the booking keeps its campaign.
+ * - Consent: the embedded calendar is a third-party service that sets its own cookies, so it is
+ *   loaded only once the visitor has allowed the Cookiebot category below. Until then the page
+ *   shows the direct Calendly link instead, and nothing is requested from Calendly.
  */
+
+/**
+ * Cookiebot category the embedded calendar needs. It must match the category the Calendly
+ * cookies are declared under in the Cookiebot dashboard. Never "necessary".
+ */
+export const CALENDLY_CONSENT_CATEGORY = "preferences" as const;
+
+type CookiebotApi = {
+  consent?: { preferences?: boolean; statistics?: boolean; marketing?: boolean };
+  /** Opens the banner again so the visitor can change their choice. */
+  renew?: () => void;
+};
+
+/**
+ * "granted": the visitor has allowed the category. "denied": they have not (yet), including
+ * before they answer the banner. "unavailable": Cookiebot did not load (e.g. an ad blocker), so
+ * consent cannot be given here and the calendar stays off.
+ */
+export type CalendlyConsent = "granted" | "denied" | "unavailable";
+
+const cookiebot = () => (window as Window & { Cookiebot?: CookiebotApi }).Cookiebot;
+
+export function calendlyConsent(): CalendlyConsent {
+  const cb = cookiebot();
+  if (!cb) return "unavailable";
+  return cb.consent?.[CALENDLY_CONSENT_CATEGORY] ? "granted" : "denied";
+}
+
+/** Cookiebot's events after which the visitor's consent may have changed. */
+const CONSENT_EVENTS = [
+  "CookiebotOnConsentReady",
+  "CookiebotOnAccept",
+  "CookiebotOnDecline",
+  "CookiebotOnLoad",
+];
+
+/** Calls `onChange` whenever Cookiebot reports a (possibly) new choice. Returns the cleanup. */
+export function onConsentChange(onChange: () => void): () => void {
+  for (const type of CONSENT_EVENTS) window.addEventListener(type, onChange);
+  return () => {
+    for (const type of CONSENT_EVENTS) window.removeEventListener(type, onChange);
+  };
+}
+
+/** Opens the Cookiebot banner so the visitor can allow the calendar. */
+export function openCookieSettings() {
+  cookiebot()?.renew?.();
+}
 
 export const CALENDLY_EVENT_URL = "https://calendly.com/nativecode/30min";
 
@@ -68,7 +119,10 @@ export function calendlyDirectUrl(utm: Partial<Record<UtmKey, string>>): string 
 
 let loading: Promise<CalendlyApi> | null = null;
 
-/** Loads widget.js once; later calls get the same promise. Rejects if it cannot load. */
+/**
+ * Loads widget.js once; later calls get the same promise. Rejects if it cannot load.
+ * Call it only when `calendlyConsent()` is "granted".
+ */
 export function loadCalendly(): Promise<CalendlyApi> {
   if (window.Calendly) return Promise.resolve(window.Calendly);
   if (loading) return loading;
@@ -85,6 +139,8 @@ export function loadCalendly(): Promise<CalendlyApi> {
     script.addEventListener("error", fail, { once: true });
     if (!existing) {
       script.id = SCRIPT_ID;
+      // Tells Cookiebot which category this script belongs to, the same one checked above.
+      script.setAttribute("data-cookieconsent", CALENDLY_CONSENT_CATEGORY);
       script.src = SCRIPT_SRC;
       script.async = true;
       document.head.appendChild(script);
