@@ -3,8 +3,9 @@
  *
  * GA4 runs inside the site's Google Tag Manager container (Google tag G-N87WR51BXC). The events
  * below are sent as gtag() commands on the shared dataLayer, which that Google tag reads, so
- * they reach GA4 without new GTM tags. The Meta Pixel is the one already initialised in
- * index.html.
+ * they reach GA4 without new GTM tags. They must name the tag in `send_to`: a Google tag
+ * deployed by GTM ignores page-level gtag() events without it. The Meta Pixel is the one
+ * already initialised in index.html.
  *
  * Consent: nothing is sent unless Cookiebot reports the matching consent at that moment
  * (statistics for GA4, marketing for the Meta Pixel). No booking details (names, e-mails,
@@ -32,9 +33,12 @@ function gtag(..._args: unknown[]) {
   (w().dataLayer = w().dataLayer || []).push(arguments);
 }
 
+/** The GA4 Google tag in the GTM container. */
+const GA4_TAG_ID = "G-N87WR51BXC";
+
 function ga4(event: string, params: Record<string, string> = {}) {
   if (!consent().statistics) return;
-  gtag("event", event, params);
+  gtag("event", event, { ...params, send_to: GA4_TAG_ID });
 }
 
 /** Click on any "Выбрать время встречи" / "Обсудить участие" button. Not a conversion. */
