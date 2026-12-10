@@ -119,9 +119,16 @@ export function calendlyDirectUrl(utm: Partial<Record<UtmKey, string>>): string 
 
 let loading: Promise<CalendlyApi> | null = null;
 
+/** How long to wait for widget.js before giving up (the page then offers the direct link). */
+const LOAD_TIMEOUT_MS = 15000;
+
 /**
  * Loads widget.js once; later calls get the same promise. Rejects if it cannot load.
  * Call it only when `calendlyConsent()` is "granted".
+ *
+ * Readiness is detected by `window.Calendly` appearing, not only by the script's `load` event:
+ * when consent is given on the page, Cookiebot's automatic blocking can run its own copy of the
+ * inserted script, and then the `load` event of this element never fires.
  */
 export function loadCalendly(): Promise<CalendlyApi> {
   if (window.Calendly) return Promise.resolve(window.Calendly);
@@ -129,14 +136,34 @@ export function loadCalendly(): Promise<CalendlyApi> {
   loading = new Promise<CalendlyApi>((resolve, reject) => {
     const existing = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
     const script = existing ?? document.createElement("script");
-    const done = () => (window.Calendly ? resolve(window.Calendly) : fail());
-    const fail = () => {
+    const started = Date.now();
+    let settled = false;
+    let poll = 0;
+    const stop = () => {
+      settled = true;
+      window.clearInterval(poll);
+      script.removeEventListener("load", check);
+      script.removeEventListener("error", fail);
+    };
+    function fail() {
+      if (settled) return;
+      stop();
       loading = null; // allow a later retry
       script.remove();
       reject(new Error("Calendly widget script failed to load"));
-    };
-    script.addEventListener("load", done, { once: true });
-    script.addEventListener("error", fail, { once: true });
+    }
+    function check() {
+      if (settled) return;
+      if (window.Calendly) {
+        stop();
+        resolve(window.Calendly);
+      } else if (Date.now() - started > LOAD_TIMEOUT_MS) {
+        fail();
+      }
+    }
+    poll = window.setInterval(check, 100);
+    script.addEventListener("load", check);
+    script.addEventListener("error", fail);
     if (!existing) {
       script.id = SCRIPT_ID;
       // Tells Cookiebot which category this script belongs to, the same one checked above.
