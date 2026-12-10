@@ -22,12 +22,8 @@ import {
   sectionY,
 } from "@/components/home/ui";
 
-/**
- * Photo of Evgeny Ignatchik. Not supplied yet: until it is, the card shows his initials (the
- * same placeholder style as the founder cards). To add it, put the file in src/assets/, import
- * it here and assign it.
- */
-const HOST_PHOTO: string | undefined = undefined;
+/** Photo of Evgeny Ignatchik: a square head-and-shoulders crop, 520 × 520 WebP. */
+import hostPhoto from "@/assets/evgeny-ignatchik.webp";
 
 /** Calendly's inline widget needs a set height; `resize` then grows it to fit each step. */
 const CALENDAR_MIN_HEIGHT = 700;
@@ -117,24 +113,15 @@ export function MeetingSection() {
           {/* Who you will meet: compact on phones, a column beside the calendar on desktop */}
           <aside className="bg-card rounded-2xl border border-border shadow-[var(--shadow-card)] p-4 md:p-5 lg:p-6 flex lg:flex-col items-center lg:items-start gap-4 lg:gap-5 lg:sticky lg:top-28">
             <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-full lg:h-auto lg:aspect-square shrink-0 rounded-xl overflow-hidden">
-              {HOST_PHOTO ? (
-                <img
-                  src={HOST_PHOTO}
-                  alt={t("meeting.host.name")}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div
-                  className="relative w-full h-full bg-navy text-white flex items-center justify-center"
-                  aria-hidden="true"
-                >
-                  <span className="text-xl sm:text-2xl lg:text-5xl font-light tracking-[0.08em]">
-                    {t("meeting.host.initials")}
-                  </span>
-                  <span className="absolute bottom-2 sm:bottom-3 lg:bottom-6 left-1/2 -translate-x-1/2 h-px w-5 lg:w-10 bg-orange" />
-                </div>
-              )}
+              <img
+                src={hostPhoto}
+                alt={t("meeting.host.photoAlt")}
+                width={520}
+                height={520}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-[50%_35%]"
+              />
             </div>
             <div className="min-w-0">
               <h3 className="text-lg md:text-xl font-extrabold tracking-tight text-navy leading-tight">
