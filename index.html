@@ -4,8 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Cookiebot CMP (Auto Blocking) - must remain the first script in <head> so it
-         gates all downstream trackers (Meta Pixel, and future GA4 / Consent Mode). -->
+    <!-- Google Consent Mode v2 defaults (Cookiebot's recommended snippet). Must run before
+         Cookiebot and Google Tag Manager: every Google consent type starts as "denied" and
+         Cookiebot sends the "update" once the visitor has chosen. -->
+    <script data-cookieconsent="ignore">
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("consent", "default", {
+        ad_personalization: "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        analytics_storage: "denied",
+        functionality_storage: "denied",
+        personalization_storage: "denied",
+        security_storage: "granted",
+        wait_for_update: 500,
+      });
+      gtag("set", "ads_data_redaction", true);
+      gtag("set", "url_passthrough", false);
+    </script>
+
+    <!-- Cookiebot CMP (Auto Blocking) - must come before every tracker so it can gate them
+         (Google Tag Manager below, the Meta Pixel). -->
     <script
       id="Cookiebot"
       src="https://consent.cookiebot.com/uc.js"
@@ -14,8 +36,11 @@
       type="text/javascript"
     ></script>
 
-    <!-- Google Tag Manager - placed right after Cookiebot so Auto Blocking gates it until consent -->
-    <script>
+    <!-- Google Tag Manager, loaded only once the visitor allows Statistics cookies (Basic
+         Consent Mode: no Google Analytics request at all before that). type="text/plain" keeps
+         the browser from running it; Cookiebot runs it when the consent is given, on this page
+         or on a later visit. -->
+    <script type="text/plain" data-cookieconsent="statistics">
       (function (w, d, s, l, i) {
         w[l] = w[l] || [];
         w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
@@ -97,28 +122,8 @@
     />
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-5VSD7FW5"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    <!-- Meta Pixel Code (noscript fallback) -->
-    <noscript>
-      <img
-        height="1"
-        width="1"
-        style="display: none"
-        src="https://www.facebook.com/tr?id=2902122923476992&ev=PageView&noscript=1"
-        alt=""
-      />
-    </noscript>
-    <!-- End Meta Pixel Code -->
+    <!-- No <noscript> fallbacks for Google Tag Manager or the Meta Pixel: without JavaScript
+         the cookie banner cannot run, so consent can never be given and nothing may be sent. -->
 
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

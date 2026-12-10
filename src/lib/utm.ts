@@ -11,7 +11,8 @@
  *    link is clicked, so it works for links anywhere on the site). Missing tags are filled
  *    with defaults so Ski4U can always see the visit came from Native Code.
  * 4. Each click on a Ski4U link is reported to Google Tag Manager (event "ski4u_click") and,
- *    for room bookings, to the Meta Pixel (InitiateCheckout with the price).
+ *    for room bookings, to the Meta Pixel (InitiateCheckout with the price), exactly once:
+ *    see gtmSendsInitiateCheckout().
  */
 
 const UTM_KEYS = [
@@ -139,6 +140,7 @@ type CookiebotWindow = Window & {
   Cookiebot?: { consent?: { statistics?: boolean; marketing?: boolean } };
   dataLayer?: unknown[];
   fbq?: (...args: unknown[]) => void;
+  google_tag_manager?: Record<string, unknown>;
 };
 
 function hasConsent(): boolean {
@@ -264,6 +266,25 @@ function ski4uLink(target: EventTarget | null): HTMLAnchorElement | null {
   }
 }
 
+/**
+ * The site's GTM container has its own Meta tag that sends InitiateCheckout for every click on
+ * a ski4u.com/special-offers/ link on nativecode.club (link-click trigger, tag "fbq trackSingle
+ * InitiateCheckout"). GTM runs only after Statistics consent. When it runs, its tag covers the
+ * click and the site must not send a second event; otherwise the site sends it. If that GTM tag
+ * is ever paused or removed, delete this check so the site sends the event every time.
+ */
+const GTM_ID = "GTM-5VSD7FW5";
+const GTM_OFFER_LINK = /ski4u\.com\/special-offers\//;
+
+function gtmSendsInitiateCheckout(a: HTMLAnchorElement): boolean {
+  const w = window as CookiebotWindow;
+  return (
+    !!w.google_tag_manager?.[GTM_ID] &&
+    /(^|\.)nativecode\.club$/i.test(window.location.hostname) &&
+    GTM_OFFER_LINK.test(a.href)
+  );
+}
+
 function report(a: HTMLAnchorElement) {
   const w = window as CookiebotWindow;
   const d = a.dataset;
@@ -282,7 +303,7 @@ function report(a: HTMLAnchorElement) {
     currency: price ? "EUR" : undefined,
     ...tags,
   });
-  if (d.offer && typeof w.fbq === "function") {
+  if (d.offer && typeof w.fbq === "function" && !gtmSendsInitiateCheckout(a)) {
     w.fbq("track", "InitiateCheckout", {
       content_name: d.room,
       content_ids: [d.offer],
