@@ -152,8 +152,11 @@ export function MeetingSection() {
 
           <div className="min-w-0">
             <div className="bg-card rounded-2xl border border-border shadow-[var(--shadow-card)]">
+              {/* Different keys: React must swap the element, not reuse it. The calendar's
+                  cleanup empties its own element, which would otherwise wipe this notice. */}
               {showCalendar ? (
                 <div
+                  key="calendar"
                   ref={calendarRef}
                   role="region"
                   aria-label={t("meeting.calendar.label")}
@@ -162,6 +165,7 @@ export function MeetingSection() {
                 />
               ) : (
                 <div
+                  key="consent"
                   role="region"
                   aria-label={t("meeting.calendar.label")}
                   className="px-5 py-10 sm:px-10 sm:py-14 md:py-16 text-center"
