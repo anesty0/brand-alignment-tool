@@ -9,6 +9,7 @@ import {
 
 import { I18nProvider } from "@/lib/i18n";
 import { RevealObserver } from "@/components/site/RevealObserver";
+import { GiftOrnament } from "@/components/site/GiftOrnament";
 
 function NotFoundComponent() {
   useEffect(() => {
@@ -85,6 +86,7 @@ function RootComponent() {
       <I18nProvider>
         <RevealObserver />
         <Outlet />
+        <GiftOrnament />
       </I18nProvider>
     </QueryClientProvider>
   );

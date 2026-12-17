@@ -322,6 +322,9 @@ const ru: Dict = {
   "meeting.options.help": "Если вы ещё не определились с категорией номера или форматом участия, мы поможем подобрать подходящий вариант на индивидуальной встрече.",
   "meeting.final.title": "Познакомимся до встречи в Альпах?",
   "meeting.final.text": "Выберите удобное время для индивидуальной онлайн-встречи. Расскажем подробнее о Native Code, обсудим ваше участие и ответим на вопросы.",
+  "gift.cta": "Получить подарок",
+  "gift.label": "Получить подарок от Native Code: написать в WhatsApp",
+  "gift.whatsappText": "Здравствуйте! Я увидел новогодний подарок на сайте Native Code и хотел бы узнать подробнее.",
 };
 
 const en: Dict = {
@@ -631,6 +634,9 @@ const en: Dict = {
   "meeting.options.help": "If you haven't decided on a room category or how you'd like to take part yet, we'll help you find the right option in a one-to-one meeting.",
   "meeting.final.title": "Shall we meet before the Alps?",
   "meeting.final.text": "Choose a convenient time for a one-to-one online meeting. We'll tell you more about Native Code, discuss your participation and answer your questions.",
+  "gift.cta": "Get your gift",
+  "gift.label": "Get your gift from Native Code: message us on WhatsApp",
+  "gift.whatsappText": "Hello! I saw the Christmas gift on the Native Code website and would like to know more.",
 };
 
 const dicts: Record<Lang, Dict> = { ru, en };
